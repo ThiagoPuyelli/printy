@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="920" viewBox="0 0 1420 920" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama entidad-relación de Printy</title>
+  <desc id="desc">Relaciones entre usuarios, negocios, sucursales, membresías y asignaciones de sucursales.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f4f7fb; }
+      .card { fill: #fff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .head { fill: #183153; }
+      .headText { fill: #fff; font: 700 19px Inter, Arial, sans-serif; }
+      .row { fill: #26364a; font: 14px Inter, Arial, sans-serif; }
+      .key { fill: #64748b; font: 700 11px Inter, Arial, sans-serif; }
+      .rel { fill: none; stroke: #3973ac; stroke-width: 2.5; }
+      .relText { fill: #285987; font: 12px Inter, Arial, sans-serif; }
+      .note { fill: #64748b; font: 13px Inter, Arial, sans-serif; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#3973ac" />
+    </marker>
+  </defs>
+  <rect class="bg" width="1420" height="920" />
+  <text x="48" y="48" fill="#183153" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="700">Printy · Diagrama entidad-relación</text>
+  <text x="48" y="74" class="note">Identidad de usuario separada de sus relaciones con negocios y sucursales</text>
+
+  <!-- Relaciones -->
+  <path class="rel" marker-end="url(#arrow)" d="M370 225 H485 V158 H560" />
+  <text class="relText" x="395" y="213">created_by_user_id (0:N)</text>
+  <path class="rel" marker-end="url(#arrow)" d="M370 280 H460 V460 H560" />
+  <text class="relText" x="380" y="300">user_id (0:N)</text>
+  <path class="rel" marker-end="url(#arrow)" d="M780 195 V385" />
+  <text class="relText" x="792" y="300">business_id (0:N)</text>
+  <path class="rel" marker-end="url(#arrow)" d="M780 260 V695 H560" />
+  <text class="relText" x="795" y="655">business_id (0:N)</text>
+  <path class="rel" marker-end="url(#arrow)" d="M780 525 H930 V465 H1010" />
+  <text class="relText" x="835" y="510">membership_id (0:N)</text>
+  <path class="rel" marker-end="url(#arrow)" d="M780 760 H900 V530 H1010" />
+  <text class="relText" x="800" y="745">branch_id (0:N)</text>
+
+  <!-- USERS -->
+  <g transform="translate(70 145)">
+    <rect class="card" width="300" height="290" />
+    <path class="head" d="M84 0 H286 Q300 0 300 14 V52 H0 V14 Q0 0 14 0 Z" />
+    <text class="headText" x="20" y="33">USERS</text>
+    <text class="key" x="18" y="78">PK</text><text class="row" x="56" y="78">id · UUID</text>
+    <text class="key" x="18" y="108">UK</text><text class="row" x="56" y="108">email · varchar(320)</text>
+    <text class="row" x="56" y="138">full_name · varchar(120)</text>
+    <text class="row" x="56" y="168">phone · varchar(32)</text>
+    <text class="row" x="56" y="198">password_hash · varchar(255)</text>
+    <text class="row" x="56" y="228">role · customer | administrator</text>
+    <text class="row" x="56" y="258">is_active · token_version · timestamps</text>
+  </g>
+
+  <!-- Businesses -->
+  <g transform="translate(560 100)">
+    <rect class="card" width="440" height="245" />
+    <path class="head" d="M84 0 H426 Q440 0 440 14 V52 H0 V14 Q0 0 14 0 Z" />
+    <text class="headText" x="20" y="33">BUSINESSES</text>
+    <text class="key" x="18" y="78">PK</text><text class="row" x="56" y="78">id · UUID</text>
+    <text class="row" x="56" y="108">name · description · email · phone</text>
+    <text class="key" x="18" y="138">FK</text><text class="row" x="56" y="138">created_by_user_id → users.id</text>
+    <text class="row" x="56" y="168">is_active · created_at · updated_at</text>
+    <text class="note" x="56" y="210">El creador recibe membresía owner automáticamente</text>
+  </g>
+
+  <!-- Memberships -->
+  <g transform="translate(560 385)">
+    <rect class="card" width="440" height="230" />
+    <path class="head" d="M84 0 H426 Q440 0 440 14 V52 H0 V14 Q0 0 14 0 Z" />
+    <text class="headText" x="20" y="33">BUSINESS_MEMBERSHIPS</text>
+    <text class="key" x="18" y="78">PK</text><text class="row" x="56" y="78">id · UUID</text>
+    <text class="key" x="18" y="108">FK</text><text class="row" x="56" y="108">business_id → businesses.id</text>
+    <text class="key" x="18" y="138">FK</text><text class="row" x="56" y="138">user_id → users.id</text>
+    <text class="row" x="56" y="168">role · owner | manager</text>
+    <text class="note" x="56" y="205">UNIQUE (business_id, user_id)</text>
+  </g>
+
+  <!-- Branches -->
+  <g transform="translate(70 610)">
+    <rect class="card" width="490" height="245" />
+    <path class="head" d="M84 0 H476 Q490 0 490 14 V52 H0 V14 Q0 0 14 0 Z" />
+    <text class="headText" x="20" y="33">BRANCHES</text>
+    <text class="key" x="18" y="78">PK</text><text class="row" x="56" y="78">id · UUID</text>
+    <text class="key" x="18" y="108">FK</text><text class="row" x="56" y="108">business_id → businesses.id</text>
+    <text class="row" x="56" y="138">name · address · city · province</text>
+    <text class="row" x="56" y="168">phone · is_active</text>
+    <text class="row" x="56" y="198">created_at · updated_at</text>
+  </g>
+
+  <!-- Assignments -->
+  <g transform="translate(1010 385)">
+    <rect class="card" width="340" height="230" />
+    <path class="head" d="M84 0 H326 Q340 0 340 14 V52 H0 V14 Q0 0 14 0 Z" />
+    <text class="headText" x="20" y="33">BRANCH_ASSIGNMENTS</text>
+    <text class="key" x="18" y="78">PK</text><text class="row" x="56" y="78">id · UUID</text>
+    <text class="key" x="18" y="108">FK</text><text class="row" x="56" y="108">membership_id → memberships.id</text>
+    <text class="key" x="18" y="138">FK</text><text class="row" x="56" y="138">branch_id → branches.id</text>
+    <text class="row" x="56" y="168">created_at</text>
+    <text class="note" x="56" y="205">UNIQUE (membership_id, branch_id)</text>
+  </g>
+  <text x="70" y="890" class="note">Cada FK apunta a un único registro padre; el padre puede tener cero o varios registros hijos. Las reglas extra se aplican en servicios.</text>
+</svg>
